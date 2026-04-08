@@ -1,0 +1,11 @@
+# Global .gitignore put in ~/.config/git/ignore
+
+**/.claude/settings.local.json
+.claude/settings.local.json
+.claude/commands
+**/lancedb/
+**/models/
+CLAUDE.local.md
+analysis/README.md
+analysis/apps/
+analysis/boilerplates/
