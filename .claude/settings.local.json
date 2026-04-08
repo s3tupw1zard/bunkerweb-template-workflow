@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__local-rag__ingest_file",
+      "mcp__bunkerweb-rag__ingest_file",
+      "Bash(xargs -0 -I {} sh -c 'echo \"FILE: {}\" && mcp__bunkerweb-rag__ingest_file filePath=\"{}\"')",
+      "mcp__bunkerweb-rag__status",
+      "mcp__bunkerweb-rag__list_files",
+      "Bash(xargs -I {} sh -c 'echo \"FILE: {}\"')",
+      "Bash(xargs -I {} sh -c 'echo \"Checking {}\"')",
+      "Bash(git add:*)"
+    ]
+  }
+}
