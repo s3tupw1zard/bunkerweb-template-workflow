@@ -73,3 +73,17 @@ If files are created or modified, run relevant validation commands when possible
 - `nginx -t -c <config>` when meaningful
 
 If validation cannot fully run, explain exactly why.
+
+## Evidence-driven optimization
+- Only add, tighten, or populate configuration values when there is concrete support from one or more of:
+  - active logs,
+  - findings,
+  - proposals,
+  - documented application behavior,
+  - browser console or network evidence if captured in the analysis workspace.
+- Do not convert placeholders, empty values, or minimal baseline settings into concrete values unless the current evidence shows that they are necessary.
+- If a policy-style setting such as `CONTENT_SECURITY_POLICY`, `PERMISSIONS_POLICY`, `REFERRER_POLICY`, or similar was left empty or minimal during template creation, only populate it when logs, browser behavior, documented app requirements, or repeated runtime evidence show what is actually required.
+- Do not add permissions, directives, allowlists, exclusions, or headers just because they are common elsewhere.
+- If a candidate setting does not appear to be required by observed behavior, leave it unchanged, keep it empty, or remove it instead of guessing.
+- Prefer narrowing the template to proven requirements over expanding it with speculative hardening.
+- When updating app analysis under `analysis/apps/$ARGUMENTS/`, record which settings were proven necessary and which were intentionally left unset due to lack of evidence.
